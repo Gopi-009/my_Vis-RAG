@@ -1,0 +1,11 @@
+# Python 3.10 local vision-answer runtime. Install CUDA-enabled PyTorch from
+# the PyTorch wheel index on Windows before installing this file.
+torch==2.4.1
+torchvision==0.19.1
+transformers==4.45.2
+accelerate==1.0.1
+bitsandbytes==0.45.0
+sentencepiece==0.2.0
+safetensors>=0.4.5
+timm==0.9.10
+einops==0.7.0

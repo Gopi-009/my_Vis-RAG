@@ -1,0 +1,49 @@
+# Build progress
+
+- [x] Audit the starter and remove claims that demo ranking understands document pixels.
+- [x] Add persisted page metadata, FAISS retrieval, background upload/render jobs, and evidence-only responses.
+- [x] Add optional VisRAG-Ret visual page retrieval and Qwen2-VL generation code paths.
+- [x] Build the ChatGPT-style React interface with conversations, document selection, uploads, evidence cards, and page preview.
+- [x] Document the selected 12.2 GB in-domain retriever-training dataset and provide inspect/train scripts.
+- [x] Separate lightweight demo requirements from model requirements and document hardware/Windows constraints.
+- [x] Verify Python syntax and a Vite production build.
+- [x] Add Docker Compose demo deployment and validate the Compose configuration.
+- [x] Smoke-check image upload, background indexing, demo retrieval, JPEG thumbnail delivery, and deletion through FastAPI's in-process test client.
+- [x] Make the VisRAG in-domain training launcher configurable and document the official OpenBMB install steps.
+- [x] Correct the local dataset training path: downloader saves Parquet shards plus upstream `metadata.json`; launcher omits `--from_hf_repo` for local data. Checked remote/local command construction and confirmed both use streaming with mapping disabled.
+- [x] Correct source-card similarity wording, implement Ctrl+K, and serve reduced-size page thumbnails.
+- [x] Add safe Markdown rendering for assistant responses, including GitHub-flavored tables and lists.
+- [x] Keep the conversation scrolled to the newest message while a question is sent and answered.
+- [x] Expose the collection-clear endpoint in the document sidebar with a confirmation prompt and reset selected documents/evidence viewer after clearing.
+- [x] Add a VS Code compound task for starting the API and frontend in their correct working directories.
+- [x] Move the Vite API URL example under `frontend/` so it is read by Vite's env loader.
+- [x] Change frontend setup from `npm install` to `npm ci` to use the checked-in dependency lock.
+- [x] Upgrade Vite/React plugin to patched compatible versions; `npm audit` reports zero vulnerabilities and the frontend production build succeeds.
+- [x] Reinstall the frontend from scratch with `npm ci`; the clean install reproduces the successful build and zero-vulnerability audit.
+- [x] Re-run the production frontend build and an in-process API flow on the current Python 3.14 environment: image upload, background indexing, evidence-only query, JPEG thumbnail, delete, and empty-collection cleanup all passed.
+- [x] Create a fresh Python 3.14 `.venv`, install `requirements.txt`, start the API, and verify the full HTTP image upload → indexing → query → thumbnail → delete path; update Windows setup to use the verified demo runtime.
+- [x] Verify PDF rendering and evidence responses in the fresh environment using its installed PyMuPDF 2.2 wheel.
+- [x] Limit PyMuPDF to 1.x and verify a live PDF request flow using PyMuPDF 1.28.2; this avoids the newer release's unused layout/LLM/ONNX dependencies.
+- [x] Install the optional datasets package in the ignored venv and stream three live examples from `openbmb/VisRAG-Ret-Train-In-domain-data`; query/source/image dimensions matched the documented schema without downloading the complete set.
+- [x] Audit the official training launcher/driver/dataset loader and confirm this project's `use_mapping_dataset=false` configuration selects the iterable `streaming=True` path; document that Hugging Face may still use disk cache.
+- [x] Verify PDF upload, page rendering/indexing, evidence retrieval, full-page image response, deletion, and cleanup through the current API.
+- [x] Fix document deletion so it also removes its LibreOffice-converted intermediate PDF; verified the cleanup path through the API.
+- [ ] Install/start a container engine, then build the Docker images; this workspace currently has only the Docker CLI, with no Desktop app or alternative engine.
+- [ ] Verify Hugging Face model loading and grounded answers on a compatible Linux/CUDA host.
+- [x] Add a model runtime preflight that blocks mismatched PyTorch/Transformers versions before model imports or multi-GB downloads; helper checks passed for matching and mismatching versions. This is a safeguard, not proof that the pinned pair is compatible.
+- [x] Sync the preflight to the Downloads project and invoke its model loader with the installed Torch 2.14.1 / Transformers 5.18.0; it rejected the mismatch before downloading model weights.
+- [x] Exercise `POST /api/models/enable` through FastAPI TestClient using the Downloads environment; it returned structured HTTP 503 `model_load_failed` with the runtime mismatch before attempting model downloads.
+- [x] Re-run the Vite production build and `docker compose config` in the workspace; both passed. `docker info` still cannot connect to the Docker Desktop Linux engine, so container build/runtime remains open.
+- [x] Add a current deployment readiness and rollback checklist that separates passing config/build checks from unverified container, Office conversion, and model gates.
+- [x] Bind the Docker demo port to host loopback (`127.0.0.1`) by default; Compose configuration reports the local-only host mapping.
+- [x] Compare the current VisRAG-Ret model config and published encoding example with the app: AutoModel remote-code target, text/image inputs, query instruction, weighted mean pooling, normalization, and 2,304 FAISS dimensions align. This validates interface/code shape, not weight loading under the unresolved shared runtime.
+- [ ] Verify PPTX/DOCX conversion on a machine with LibreOffice; this workspace reports `soffice`/LibreOffice unavailable.
+- [x] Create and inspect the portable ZIP package without generated data, caches, or dependencies.
+- [x] Compare the running local preview with the current workspace, identify the older Downloads copy, then sync the current implementation there with a backup of 19 replaced files; preserve `.venv`, uploaded data, Git metadata, tests, and extra files.
+- [x] Guard persisted chat evidence against removed documents; verified the TypeScript and production Vite build after the change.
+- [x] Verify the synced Downloads frontend with `npm run build` and reload the existing local browser preview; the current UI loads cleanly. The API reported an empty collection, so no upload/query flow was claimed for that browser session.
+- [ ] Re-run `npm ci` in Downloads after stopping the active Vite process; Windows locked `esbuild.exe` during the first clean-install attempt. Added the stop-server note to README.
+- [x] Trace and repair the Downloads collection count: the source PDF and FAISS metadata each contain 67 pages, but startup had inflated the saved count to 134 by adding indexed pages on every restart. Sync the idempotent reconciliation fix, observe the API auto-reload, and verify the metadata and live UI now both show 67.
+- [x] Read-only query the Downloads FAISS index: it returns three evidence records from 67 indexed pages and all referenced page images exist. Change API startup to write document metadata only when reconciliation changes a count.
+- [x] Sync the no-op write change into Downloads and verify the API query route with FastAPI TestClient: HTTP 200, evidence-only answer mode, and evidence pages 1–3; the saved collection remained at 67 pages.
+- [x] Run the Downloads API upload → async index → query → JPEG thumbnail → delete path in a temporary data directory with a generated image; all stages passed and the real collection metadata hash was unchanged.

@@ -1,0 +1,26 @@
+# Python virtual environments and bytecode
+.venv/
+.venv-models/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Local credentials. Commit the *.env.example templates, never real .env files.
+.env
+
+# User uploads, rendered pages, indexes, and local training-data cache
+data/
+dataset/cache/
+
+# Frontend dependencies and generated build output
+frontend/node_modules/
+frontend/dist/
+frontend/vite.config.js
+frontend/vite.config.d.ts
+*.tsbuildinfo
+
+# Logs
+*.log

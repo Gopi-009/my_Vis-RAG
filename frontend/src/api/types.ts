@@ -1,0 +1,5 @@
+export type DocumentRecord = { id: string; name: string; status: "queued" | "processing" | "ready" | "failed"; page_count: number; created_at: number; error: string | null };
+export type Job = { job_id: string; document_id: string; status: "queued" | "processing" | "completed" | "failed"; stage: string; percent: number; pages_completed: number; pages_total: number; error: string | null };
+export type Page = { rank: number; document_id: string; document_name: string; page_number: number; similarity: number; image_url: string; thumb_url: string };
+export type QueryResult = { query_id: string; answer: string; answer_mode: string; retrieval_score: number; pages: Page[]; timings_ms: { total: number }; warnings: string[] };
+export type System = { device: string; generator_mode: string; generator_available: boolean; retriever_backend: string; models_enabled: boolean; models_available: boolean; model_error: string | null; indexed_pages: number; libreoffice_available: boolean; supported_file_types: string[] };
