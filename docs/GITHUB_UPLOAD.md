@@ -20,21 +20,31 @@ The root [`.gitignore.example`](../.gitignore.example) is a documented reference
 
 ## Create and push a new GitHub repository
 
-Create a new, empty repository on GitHub. Do not initialize it with a README, license, or `.gitignore`; this local project has its own files and no existing commits. In PowerShell, from the project root, replace the placeholders with the repository owner and repository name:
+Create an empty repository on GitHub if you are publishing from this local Git history. Do not initialize it with a README, license, or `.gitignore`, because that would create a separate history. In PowerShell, from the project root, replace the placeholders with the repository owner and repository name. Only add the remote if one is not already configured:
 
 ```powershell
 git remote add origin https://github.com/<OWNER>/<REPOSITORY>.git
 git remote -v
+```
+
+Stage and inspect files before the first commit:
+
+```powershell
 git add .
 git diff --cached --check
 git status --short
 git diff --cached --stat
 ```
 
-Inspect the staged file list and summary. If any private or generated files are staged, unstage them and correct `.gitignore` before proceeding. When the staged content is correct:
+Inspect the staged file list and summary. If any private or generated files are staged, unstage them and correct `.gitignore` before proceeding. If this local repository has no commits yet, make the first commit:
 
 ```powershell
 git commit -m "Initial Smart Vis-RAG project"
+```
+
+Push the current branch:
+
+```powershell
 git push -u origin HEAD
 ```
 
